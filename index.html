@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Triangle Pick-Up Lines</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+            cursor: pointer;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { filter: hue-rotate(0deg) saturate(1); box-shadow: 0 0 10px #ff0000; }
+            25% { filter: hue-rotate(90deg) saturate(1.5); box-shadow: 0 0 20px #00ff00; }
+            50% { filter: hue-rotate(180deg) saturate(2); box-shadow: 0 0 30px #0000ff; }
+            75% { filter: hue-rotate(270deg) saturate(1.5); box-shadow: 0 0 20px #ff00ff; }
+            100% { filter: hue-rotate(360deg) saturate(1); box-shadow: 0 0 10px #ffff00; }
+        }
+        
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        img:hover {
+            transform: scale(1.1);
+        }
+        
+        .speaking {
+            position: relative;
+        }
+        
+        .speaking::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20px;
+            width: 12px;
+            height: 12px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <h1>My 3 Girlfriends In A Love Triangle</h1>
+    
+    <table id="girlfriendsTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Pick-Up Line</th>
+                <th>Picture</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-name="Pearl" data-line="Si Pearl ka ba? Perlas ka ng silanganan." data-images='["https://picsum.photos/seed/pearl1/80/80.jpg", "https://picsum.photos/seed/pearl2/80/80.jpg", "https://picsum.photos/seed/pearl3/80/80.jpg"]'>
+                <td>Pearl</td>
+                <td>Si Pearl ka ba? Perlas ka ng silanganan.</td>
+                <td><img src="https://picsum.photos/seed/pearl1/80/80.jpg" alt="Pearl"></td>
+            </tr>
+            <tr data-name="Reinalyn" data-line="Si Reinalyn ka ba? Reyna ka ng buhay ko." data-images='["https://picsum.photos/seed/reina1/80/80.jpg", "https://picsum.photos/seed/reina2/80/80.jpg", "https://picsum.photos/seed/reina3/80/80.jpg"]'>
+                <td>Reinalyn</td>
+                <td>Si Reinalyn ka ba? Reyna ka ng buhay ko.</td>
+                <td><img src="https://picsum.photos/seed/reina1/80/80.jpg" alt="Reinalyn"></td>
+            </tr>
+            <tr data-name="Veronica" data-line="Si Veronica ka ba? You're very iconic" data-images='["https://picsum.photos/seed/veronica1/80/80.jpg", "https://picsum.photos/seed/veronica2/80/80.jpg", "https://picsum.photos/seed/veronica3/80/80.jpg"]'>
+                <td>Veronica</td>
+                <td>Si Veronica ka ba? You're very iconic</td>
+                <td><img src="https://picsum.photos/seed/veronica1/80/80.jpg" alt="Veronica"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('#girlfriendsTable tbody tr');
+            
+            rows.forEach(row => {
+                let currentImageIndex = 0;
+                const images = JSON.parse(row.getAttribute('data-images'));
+                
+                row.addEventListener('click', function() {
+                    // Prevent multiple clicks during animation
+                    if (row.classList.contains('glowing')) return;
+                    
+                    // Update image
+                    currentImageIndex = (currentImageIndex + 1) % images.length;
+                    const img = row.querySelector('img');
+                    img.src = images[currentImageIndex];
+                    
+                    // Apply glow effect
+                    row.classList.add('glow-effect');
+                    row.classList.add('glowing');
+                    
+                    // Remove glow effect after 2 seconds
+                    setTimeout(() => {
+                        row.classList.remove('glow-effect');
+                        row.classList.remove('glowing');
+                    }, 2000);
+                    
+                    // Speak the pick-up line
+                    speakText(row.getAttribute('data-line'));
+                });
+            });
+            
+            function speakText(text) {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1.2;
+                    utterance.volume = 0.9;
+                    
+                    // Add speaking indicator
+                    const activeRow = document.querySelector('.glowing');
+                    if (activeRow) {
+                        activeRow.classList.add('speaking');
+                        
+                        utterance.onend = () => {
+                            activeRow.classList.remove('speaking');
+                        };
+                    }
+                    
+                    speechSynthesis.speak(utterance);
+                } else {
+                    console.log("Speech synthesis not supported");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
